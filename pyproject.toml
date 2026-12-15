@@ -1,0 +1,35 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "mouse-keypoints"
+version = "0.1.0"
+description = "Mouse facial keypoint regression (EfficientNet-B0) from DeepLabCut labels"
+readme = "README.md"
+requires-python = ">=3.11,<3.14"
+dependencies = [
+    "numpy~=2.2.6", "pandas~=2.2.3", "opencv-python~=4.11.0.86",
+    "torch~=2.7.0", "torchvision~=0.22.0",
+    "scikit-learn~=1.6.1", "matplotlib~=3.10.3", "tqdm~=4.67.1",
+]
+
+[project.optional-dependencies]
+dev = ["pytest~=9.2.0", "wandb"]
+wandb = ["wandb"]
+dino = ["transformers~=5.27.1"]
+
+[tool.setuptools.packages.find]
+include = ["mouse_keypoints*"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+
+[tool.uv.sources]
+torch = { index = "pytorch-cu118", marker = "(sys_platform == 'win32' and platform_machine == 'AMD64') or (sys_platform == 'linux' and platform_machine == 'x86_64')" }
+torchvision = { index = "pytorch-cu118", marker = "(sys_platform == 'win32' and platform_machine == 'AMD64') or (sys_platform == 'linux' and platform_machine == 'x86_64')" }
+
+[[tool.uv.index]]
+name = "pytorch-cu118"
+url = "https://download.pytorch.org/whl/cu118"
+explicit = true

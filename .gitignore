@@ -1,0 +1,29 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+build/
+dist/
+.venv/
+venv/
+.pytest_cache/
+.ipynb_checkpoints/
+
+# Project data & artifacts (large / private)
+data/
+video/
+outputs/
+labels.csv
+predictions.csv
+*.pth
+*.pt
+*.avi
+*.mp4
+*.jpg
+*.png
+
+# OS / IDE
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
